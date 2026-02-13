@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Моя валентинка</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <div class="background-glow"></div>
+    <div class="hearts-bg">
+      <span class="heart h1">♥</span>
+      <span class="heart h2">♥</span>
+      <span class="heart h3">♥</span>
+      <span class="heart h4">♥</span>
+    </div>
+
+    <main class="center">
+      <section class="card">
+        <p class="card-label">Для тебя</p>
+        <h1 class="card-title">Моя маленькая валентинка</h1>
+        <p class="card-text">
+          Здесь будет кое‑что особенное только для тебя. 
+          Нажми на кнопку ниже :)
+        </p>
+        <button id="open-valentine" class="primary-btn">
+          Открыть валентинку
+        </button>
+      </section>
+    </main>
+
+    <!-- Модалка с вопросом "ты точно хочешь её увидеть?" -->
+    <div class="question-overlay" id="question-overlay">
+      <div class="question-modal">
+        <p class="question-text" id="question-text">
+          Ты точно хочешь её увидеть?
+        </p>
+        <div class="question-actions">
+          <button class="secondary-btn" id="answer-no">Нет</button>
+          <button class="primary-btn small" id="answer-yes">Да</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Черный экран после анимации -->
+    <div class="black-screen" id="black-screen">
+      <div class="hearts-bg-black"></div>
+
+      <!-- Сцена-знакомство -->
+      <svg class="animation-scene" viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg">
+        <!-- Белая дорожка -->
+        <line x1="50" y1="375" x2="950" y2="375" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+        
+        <!-- Человечек слева (ты) -->
+        <g id="guy-left" class="stick-figure">
+          <!-- Голова -->
+          <circle cx="100" cy="300" r="12" fill="#fff" />
+          <!-- Тело -->
+          <line x1="100" y1="312" x2="100" y2="350" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Руки -->
+          <line x1="100" y1="325" x2="85" y2="340" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="100" y1="325" x2="115" y2="340" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Ноги -->
+          <line x1="100" y1="350" x2="90" y2="370" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="100" y1="350" x2="110" y2="370" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+        </g>
+
+        <!-- Человечек справа (она, с бантиком) -->
+        <g id="guy-right" class="stick-figure">
+          <!-- Голова -->
+          <circle cx="900" cy="300" r="12" fill="#ffe4f0" />
+          <!-- Аккуратный бантик справа, как на волосах -->
+          <polygon points="904,292 910,296 904,300" fill="#ff69b4" />
+          <polygon points="916,292 910,296 916,300" fill="#ff69b4" />
+          <circle cx="910" cy="296" r="2" fill="#ff99c9" />
+          <!-- Тело -->
+          <line x1="900" y1="312" x2="900" y2="350" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Руки -->
+          <line x1="900" y1="325" x2="885" y2="340" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="900" y1="325" x2="915" y2="340" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Ноги (как у тебя, не выходят за дорогу) -->
+          <line x1="900" y1="350" x2="890" y2="370" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="900" y1="350" x2="910" y2="370" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+        </g>
+
+        <!-- Реплики над головами (по очереди, по клику) -->
+        <text
+          class="speech-line"
+          data-step="1"
+          x="350"
+          y="240"
+          text-anchor="middle"
+          fill="#ffffff"
+          font-size="20"
+          opacity="0"
+        >
+          - Привет, не хочешь познакомиться?
+        </text>
+
+        <text
+          class="speech-line"
+          data-step="2"
+          x="650"
+          y="215"
+          text-anchor="middle"
+          fill="#ffffff"
+          font-size="20"
+          opacity="0"
+        >
+          - Привет, да давай
+        </text>
+
+        <text
+          class="speech-line"
+          data-step="3"
+          x="350"
+          y="265"
+          text-anchor="middle"
+          fill="#ffffff"
+          font-size="20"
+          opacity="0"
+        >
+          - Меня зовут Саша
+        </text>
+
+        <text
+          class="speech-line"
+          data-step="4"
+          x="650"
+          y="240"
+          text-anchor="middle"
+          fill="#ffffff"
+          font-size="20"
+          opacity="0"
+        >
+          - А меня Катя
+        </text>
+      </svg>
+
+      <!-- Текст-развязка -->
+      <div class="story-intro" id="story-intro">
+        Так началась наша история...
+      </div>
+
+      <!-- Блок с вашими фотографиями (после знакомства) -->
+      <div class="photos-story" id="photos-story">
+        <img class="story-photo visible" src="img/attachment.jpeg" />
+        <img class="story-photo" src="img/attachment(1).jpeg" />
+        <img class="story-photo" src="img/attachment(2).jpeg" />
+        <img class="story-photo" src="img/attachment(3).jpeg" />
+        <img class="story-photo" src="img/attachment(4).jpeg" />
+        <img class="story-photo" src="img/attachment(5).jpeg" />
+        <img class="story-photo" src="img/attachment(6).jpeg" />
+        <img class="story-photo" src="img/attachment(7).jpeg" />
+        <img class="story-photo" src="img/attachment(8).jpeg" />
+        <img class="story-photo" src="img/attachment(9).jpeg" />
+        <img class="story-photo" src="img/attachment(10).jpeg" />
+        <img class="story-photo" src="img/attachment(11).jpeg" />
+        <img class="story-photo" src="img/attachment(12).jpeg" />
+        <img class="story-photo" src="img/attachment(13).jpeg" />
+        <img class="story-photo" src="img/attachment(14).jpeg" />
+        <img class="story-photo" src="img/attachment(15).jpeg" />
+        <img class="story-photo" src="img/attachment(16).jpeg" />
+        <img class="story-photo" src="img/attachment(17).jpeg" />
+        <div class="photos-caption">ЛЮБЛЮ ТЕБЯ &lt;3</div>
+      </div>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
+
+
